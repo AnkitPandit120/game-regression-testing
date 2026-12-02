@@ -1,0 +1,16 @@
+{
+  "name": "game-regression-testing",
+  "owner": {
+    "name": "Ankit Pandit"
+  },
+  "plugins": [
+    {
+      "name": "game-regression-testing",
+      "source": "./",
+      "description": "Prove gameplay fixes with repeatable input and before-and-after evidence."
+    }
+  ],
+  "metadata": {
+    "description": "Game regression testing for repeatable gameplay inputs and before-and-after proof."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "game-regression-testing",
+  "version": "0.1.0",
+  "description": "Replay a gameplay bug on two builds and produce a gameplay regression report, with a verified Phaser demo.",
+  "homepage": "https://ankitpandit120.github.io/game-regression-testing/",
+  "repository": "https://github.com/AnkitPandit120/game-regression-testing",
+  "license": "MIT",
+  "keywords": ["game-testing", "regression-testing", "phaser", "playtesting"]
+}

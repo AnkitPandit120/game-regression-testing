@@ -18,6 +18,13 @@ npx skills add AnkitPandit120/game-regression-testing --skill game-regression-te
 
 Example request: “Use Game Regression Testing to prove the player cannot jump again while airborne. Run the same input on both commits, capture the actual jump count, and give me a PR report.”
 
+### Install through the Claude Code marketplace
+
+```sh
+claude plugin marketplace add AnkitPandit120/game-regression-testing
+claude plugin install game-regression-testing@game-regression-testing
+```
+
 ## Run the proof locally
 
 Tested with Node 22+, Phaser 4.2.1, and Chromium.
@@ -38,6 +45,14 @@ The demo sends two actual keyboard inputs through Phaser. A test-only clock cont
 | Unable to verify | A build, browser, input, or observer failed before a comparable measurement. |
 
 The packaged demo uses two intentional variants of one original scene. For a real fix, the skill asks the agent to identify the exact revisions tested. The native-engine guidance uses the project's own harness. The bundled demo and automated engine coverage are for Phaser.
+
+## Frequently asked questions
+
+**What is gameplay regression testing?** Run the same gameplay assertion on two builds to see whether a bug was reproduced and fixed. Keep the input sequence, starting state, and expected outcome comparable.
+
+**Does the skill work with Godot, Unity, or Unreal?** The skill guides agents through existing native engine tests. The included runnable demo is for Phaser and Chromium.
+
+**Can I use the report in a pull request?** Yes. Keep the Markdown report, JSON, and screenshots together, then link them alongside the exact command and revision IDs.
 
 ## License
 
