@@ -4,6 +4,8 @@ An Agent Skill for **game regression testing, gameplay bug reproduction, and Pha
 
 **Try the [playable Phaser demo](https://ankitpandit120.github.io/game-regression-testing/).** Press Space twice without landing. The buggy build accepts two jumps. The fixed build accepts one.
 
+[Skills.sh listing](https://skills.sh/ankitpandit120/game-regression-testing/game-regression-testing) · [Demo proof downloads](https://github.com/AnkitPandit120/game-regression-testing/releases/tag/v0.1.0) · [Phaser playtesting walkthrough](https://dev.to/techsfc/playtest-a-phaser-regression-with-the-same-inputs-on-two-builds-3i6m)
+
 ## Install the skill
 
 ```sh
