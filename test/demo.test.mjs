@@ -25,6 +25,8 @@ for (const [scenario, expectedCode, verdict] of [
       assert.equal(code, expectedCode);
       const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
       assert.equal(report.verdict, verdict);
+      assert.match(report.demo.sourceSha256, /^[a-f0-9]{64}$/);
+      assert.ok(report.demo.rerun.includes('--case ' + scenario));
       assert.match(report.testSha256, /^[a-f0-9]{64}$/);
       if (scenario === 'regression') {
         assert.equal(JSON.parse(report.runs.before.detail).actualAcceptedJumps, 2);

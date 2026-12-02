@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -46,18 +47,38 @@ const { values } = parseArgs({ options: {
 } });
 if (!['regression', 'same', 'unavailable'].includes(values.case)) throw new Error('Unknown demo case.');
 const dist = await build();
+const output = resolve(values.output);
+const variants = [values.case === 'same' ? 'fixed' : 'baseline',
+  values.case === 'unavailable' ? 'unavailable' : 'fixed'];
 const servers = [];
 try {
-  servers.push(await serve(dist, values.case === 'same' ? 'fixed' : 'baseline'));
-  servers.push(await serve(dist, values.case === 'unavailable' ? 'unavailable' : 'fixed'));
+  for (const variant of variants) servers.push(await serve(dist, variant));
   const [before, after] = servers.map(server => 'http://127.0.0.1:' + server.address().port);
   const child = spawn(process.execPath, [
     join(root, 'node_modules/bug-to-test-cli/bin/bug-to-test.mjs'), 'verify',
     '--test', join(root, 'test/jump.spec.ts'), '--before', before, '--after', after,
-    '--out-dir', resolve(values.output)
+    '--out-dir', output
   ], { stdio: 'inherit' });
   const [code] = await once(child, 'exit');
   process.exitCode = code ?? 2;
+  const json = join(output, 'report.json');
+  let report;
+  try {
+    report = JSON.parse(await readFile(json, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  if (report) {
+    const rerun = 'npm run demo -- --case ' + values.case + ' --output another-proof';
+    const source = await readFile(join(dist, 'game.js'));
+    const sourceSha256 = createHash('sha256').update(source).digest('hex');
+    report.demo = { beforeVariant: variants[0], afterVariant: variants[1], sourceSha256, rerun };
+    await writeFile(json, JSON.stringify(report, null, 2) + '\n');
+    await appendFile(join(output, 'report.md'), '\n## Reproduce this demo\n\n'
+      + 'Fixture cases: `' + variants[0] + '` → `' + variants[1] + '`\n\n'
+      + 'Game source SHA-256: `' + sourceSha256 + '`\n\n'
+      + 'From the repository after installing dependencies and Chromium:\n\n    ' + rerun + '\n');
+  }
 } finally {
   await Promise.all(servers.map(server => new Promise((res, rej) => server.close(error => error ? rej(error) : res()))));
 }
