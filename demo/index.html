@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Regression Testing | Playable Phaser Demo</title>
+  <meta name="description" content="Replay a gameplay regression on buggy and fixed Phaser builds. Try the jump, compare results, and install the open-source agent skill for game regression testing.">
+  <link rel="canonical" href="https://ankitpandit120.github.io/game-regression-testing/">
+  <meta property="og:title" content="Game Regression Testing for AI coding agents">
+  <meta property="og:description" content="Run the same gameplay inputs before and after a fix. Try the playable Phaser jump regression.">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Game Regression Testing","operatingSystem":"Cross-platform","applicationCategory":"DeveloperApplication","url":"https://ankitpandit120.github.io/game-regression-testing/","codeRepository":"https://github.com/AnkitPandit120/game-regression-testing","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"An Agent Skill for proving gameplay fixes with reproducible input, before-and-after assertions, screenshots, and pull request reports."}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./vendor/phaser.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body data-build="fixed">
+<main>
+  <header>
+    <a class="source" href="https://github.com/AnkitPandit120/game-regression-testing">View skill on GitHub ↗</a>
+    <h1>Game Regression Testing</h1>
+    <p>Try jumping twice before you land. This Phaser scene demonstrates the same gameplay regression on the buggy and fixed builds.</p>
+  </header>
+  <nav aria-label="Demo build">
+    <a href="?build=baseline">Buggy build</a>
+    <a href="?build=fixed">Fixed build</a>
+  </nav>
+  <div id="game" aria-label="Playable jump demo"></div>
+  <p>Press <kbd>Space</kbd> or <button type="button" id="jump">Jump</button>. A new jump is allowed after landing.</p>
+  <dl>
+    <div><dt>Build</dt><dd id="build">Loading</dd></div>
+    <div><dt>Accepted jumps</dt><dd id="accepted">0</dd></div>
+    <div><dt>Last input</dt><dd id="last">Waiting</dd></div>
+  </dl>
+</main>
+</body>
+</html>
