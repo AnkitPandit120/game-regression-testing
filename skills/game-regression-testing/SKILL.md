@@ -5,15 +5,19 @@ description: Reproduce and verify gameplay bugs with repeatable inputs, before-a
 
 # Game Regression Testing
 
-Produce evidence that the same gameplay assertion fails before the fix and passes after it. Use the project's existing test harness where possible.
+Replay the same gameplay scenario on the baseline and candidate builds. Use the project's existing test harness where possible.
 
-1. Identify the game engine, affected scene, and baseline and candidate builds. Confirm the build identities from the app or the exact source checkout. Label supplied and observed identifiers separately.
-2. Define one observable assertion before editing. For example, after two jump presses in the same airborne interval, exactly one jump was accepted. Prefer game state exposed by a supported debug or test interface over a pixel-only assertion.
-3. Write the input sequence, starting state, and conditions for measurement. Use simulation steps, a seed, or an engine checkpoint if the project exposes one. Restart the scene or session between runs. If equivalent timing or state cannot be established, report that limitation.
-4. Run the same test against both builds. Report the specific assertion and observed values, plus the rerun command and optional captures. Keep engine startup, input, and observation errors separate from an actual measured mismatch.
+1. Identify the engine, affected scene, baseline, and candidate. Confirm the build identities from runtime metadata or the exact source revisions used to build them. Record supplied labels separately from confirmed identities. If only one build is available, run the check there and report the result as single-build evidence.
+2. Define one observable assertion and the point at which you will measure it. For example, immediately after a second jump press in the same airborne interval, the accepted-jump count is still one. Prefer game state exposed by a supported debug or test interface.
+3. Fix the starting state and input sequence. Reset the scene or session, then check the relevant preconditions before replaying inputs. Use simulation ticks, a seed, or a checkpoint when the harness supports them. Verify input delivery independently of the gameplay rule when the harness exposes both signals.
+4. Run the same assertion against both builds. Record the expected and observed values or the stage that prevented measurement. For intermittent behavior, run a bounded series with the same seeds or conditions on both builds and report matches, mismatches, and invalid attempts. If valid runs disagree, report the counts and identify the conditions needed for any narrower conclusion.
 
-A measured mismatch followed by a match verifies the regression. Two equal outcomes or a reverse change do not verify it. A crashed engine, unavailable build, or missing measurement is **unverified**. Treat screenshots as supporting evidence and do not infer pass or fail from a screenshot alone.
+| Comparable evidence | Verdict |
+| --- | --- |
+| Baseline reproduces the reported mismatch and candidate matches the expected result under the stated conditions | Regression verified |
+| Both builds yield valid measurements and the comparison does not demonstrate the fix | Regression not verified |
+| A build is unavailable, the harness cannot confirm preconditions or measure the result, or inconsistent attempts prevent a reliable comparison | Unable to verify |
 
-Read [browser gameplay checks](references/browser-gameplay.md) when testing Phaser or another browser game. For a native engine such as Godot, Unity, or Unreal, use the installed engine and the project's tests. Record the engine version and do not claim runtime coverage when only source review was possible.
+Read [browser gameplay checks](references/browser-gameplay.md) when testing Phaser or another browser game. For Godot, Unity, or Unreal, use the project's test harness and record the engine version. Label source-only findings as source review.
 
-Return the exact test command, build identifiers, observed before and after values, verdict, and artifacts. For a PR, copy the evidence summary and link the runnable test.
+Report the exact rerun command, confirmed revisions or available build labels, relevant seed or fixture, expected and observed values, and verdict. Link the runnable test and any existing logs, traces, or captures. Screenshots can illustrate the observed state.
